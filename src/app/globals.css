@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+/*
+ * Steadyfee design tokens: the taste-skill deal (start.mjs, software, trade fintech):
+ * palette "white-mint-tiles" (bg #ffffff, surface #f3f3f3, ink #232323, muted #686868, accent mint #a1ffcb),
+ * the lit ground "sky" (#c6d3df) behind product windows, and the pairing Schibsted Grotesk + JetBrains Mono.
+ * The home page (public/index.html) uses the same values through the kit's --p-* tokens.
+ * Contrast on white: ink 15.4:1, muted 5.6:1. Mint is never used for text, only as a fill under ink.
+ */
+@theme {
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-canvas: #ffffff;
+  --color-surface: #f3f3f3;
+  --color-ink: #232323;
+  --color-ink-muted: #686868;
+  --color-line: #e4e4e4;
+  --color-line-strong: #cfcfcf;
+  --color-mint: #a1ffcb;
+  --color-mint-soft: #e6fff1;
+  --color-sky: #c6d3df;
+  --color-sky-soft: #d6e0e9;
+  --color-sky-ink: #25303a;
+  --color-danger: #b42318;
+  --color-danger-bg: #fef3f2;
+
+  --radius-card: 20px;
+  --radius-panel: 12px;
+  --radius-control: 8px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  /* Headlines at the dealt display weight (400), carried by size and tight tracking. */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px; /* never smaller: phones zoom the page otherwise */
+  }
+}
+
+@layer components {
+  /* The kit's .wrap: 1280 wide on the home page's lines (gutter 80 / 48 / 24). */
+  .wrap-page {
+    width: min(100% - 48px, 1280px);
+    margin-inline: auto;
+  }
+  @media (min-width: 640px) {
+    .wrap-page {
+      width: min(100% - 96px, 1280px);
+    }
+  }
+  @media (min-width: 1024px) {
+    .wrap-page {
+      width: min(100% - 160px, 1280px);
+    }
+  }
+
+  /* Buttons: the dealt "arrow" look, one primary (filled ink) and one secondary (hairline). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 44px;
+    padding-inline: 20px;
+    border-radius: var(--radius-control);
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: #000;
+    transform: translateY(-1px);
+  }
+  .btn-primary .arrow {
+    transition: transform 0.2s ease;
+  }
+  .btn-primary:hover .arrow {
+    transform: translateX(3px);
+  }
+  .btn-secondary {
+    border: 1px solid var(--color-line-strong);
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    border-color: var(--color-ink);
+    transform: translateY(-1px);
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  a.card {
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+  a.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-line-strong);
+  }
+
+  /* Underlines that draw on hover (nav, footer, text links). */
+  .draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease;
+  }
+  .draw:hover {
+    background-size: 100% 1px;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+  }
+
+  /* Form fields shared by every tool. */
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+  .field > label,
+  .field > .field-label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .input {
+    height: 44px;
+    width: 100%;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: #fff;
+    padding-inline: 12px;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease;
+  }
+  .input:hover {
+    border-color: #a8a8a8;
+  }
+  .input:focus {
+    border-color: var(--color-ink);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-mint);
+  }
+  .input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  textarea.input {
+    height: auto;
+    padding-block: 10px;
+    line-height: 1.5;
+  }
+  .hint {
+    font-size: 13px;
+    color: var(--color-ink-muted);
+  }
+  .error {
+    font-size: 13px;
+    color: var(--color-danger);
+  }
+
+  /* The lit "sky" ground behind product windows, as on the home page. */
+  .ground-sky {
+    background: var(--color-sky);
+    color: var(--color-sky-ink);
+  }
+
+  /* Long-form article typography. */
+  .prose-sf {
+    color: var(--color-ink);
+    line-height: 1.75;
+    font-size: 1.0625rem;
+    max-width: 68ch;
+  }
+  .prose-sf > * + * {
+    margin-top: 1.1rem;
+  }
+  .prose-sf h2 {
+    font-size: 2rem;
+    line-height: 1.12;
+    margin-top: 3rem;
+  }
+  .prose-sf h3 {
+    font-size: 1.2rem;
+    margin-top: 1.75rem;
+  }
+  .prose-sf ul,
+  .prose-sf ol {
+    padding-left: 1.25rem;
+  }
+  .prose-sf ul {
+    list-style: disc;
+  }
+  .prose-sf ol {
+    list-style: decimal;
+  }
+  .prose-sf li + li {
+    margin-top: 0.4rem;
+  }
+  .prose-sf a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 3px;
+  }
+  .prose-sf a:hover {
+    text-decoration-color: currentColor;
+  }
+  .prose-sf strong {
+    font-weight: 600;
+  }
+  .prose-sf code,
+  .formula {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--color-surface);
+    border-radius: 6px;
+    padding: 0.1em 0.4em;
+  }
+  .formula {
+    display: block;
+    padding: 0.8rem 1rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    border-left: 3px solid var(--color-mint);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .prose-sf table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose-sf th,
+  .prose-sf td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.55rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-sf th {
+    font-weight: 500;
+    background: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print,
+  header,
+  footer {
+    display: none !important;
+  }
+  .print-sheet {
+    border: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  @page {
+    margin: 16mm;
+  }
+}

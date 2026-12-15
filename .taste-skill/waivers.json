@@ -1,0 +1,17 @@
+[
+  {
+    "check": "row-lines",
+    "target": "div.mo-mq__rail",
+    "reason": "The dealt marquee-row moment (assets/moments/marquee-row) scrolls a row of professions inside its own clipped rail by design, with a pause button; reduced motion and phones show the words wrapped. The cut word is the moment's loop, not a broken carousel."
+  },
+  {
+    "check": "bleed-one-side",
+    "target": "#guides ul.mo-mq__track \"",
+    "reason": "The marquee-row moment's track is wider than the wrap on purpose and is clipped by the moment's rail (overflow hidden) on the wrap's lines; nothing shows past the right line and the page does not scroll sideways (overflow-x passes)."
+  },
+  {
+    "check": "bleed-one-side",
+    "target": "ul.mo-mq__track.mo-mq__clone",
+    "reason": "The marquee-row moment's cloned track for the seamless loop, clipped by the same rail on the wrap's lines; it is never visible past the right line and the page does not scroll sideways."
+  }
+]

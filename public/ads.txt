@@ -1,0 +1,2 @@
+# Google AdSense is not configured yet.
+# Set NEXT_PUBLIC_ADSENSE_CLIENT and rebuild; scripts/sync-adsense.mjs writes this file.

@@ -1,0 +1,444 @@
+{
+ "start": "2026-12-15T07:07:41.192Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-15T07:24:58.145Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 11,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T07:27:22.834Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 5,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T07:29:47.674Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 1,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "out/index.html",
+  "dir": "C:\\Users\\Izam\\Desktop\\PROYECTOS_YT_WEB\\steadyfee",
+  "kind": "software",
+  "start": "2026-12-15T07:07:41.192Z",
+  "by": "start.mjs",
+  "url": null,
+  "root": "out",
+  "category": "pricing and invoice tools for freelancers",
+  "primary": "Find your hourly rate"
+ },
+ "manual": true,
+ "roundKey": "a198de3566451e41:d38e89f6",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "a198de3566451e41",
+ "page": "out/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "row-lines",
+    "where": "div.wrap > div.trades > div.mo-mq > div.mo-mq__rail \"DesignersDevelopersCopywritersTranslator\"",
+    "msg": "a clipped carousel: 1 item cut at rest (SR-7)",
+    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.wrap > div.trades > div.mo-mq > div.mo-mq__rail \"DesignersDevelopersCopywritersTranslator\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#guides / section#questions",
+    "msg": "469px between these sections, +107% against the median 227px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#guides / section#questions"
+    ]
+   },
+   {
+    "check": "bleed-one-side",
+    "where": "#guides ul.mo-mq__track \"DesignersDevelopersCopywritersTr\"",
+    "msg": "runs from x 80 out to the right viewport edge; the left side stays at 80",
+    "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "bleed-one-side"
+    ],
+    "wheres": [
+     "#guides ul.mo-mq__track \"DesignersDevelopersCopywritersTr\""
+    ]
+   },
+   {
+    "check": "bleed-one-side",
+    "where": "#guides ul.mo-mq__track.mo-mq__clone \"DesignersDevelopersCopywritersTr\"",
+    "msg": "runs from x 2860.5 out to the right viewport edge; the left side stays at 80",
+    "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "bleed-one-side"
+    ],
+    "wheres": [
+     "#guides ul.mo-mq__track.mo-mq__clone \"DesignersDevelopersCopywritersTr\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "overlap-text",
+    "where": "div.hero-text.grid > div.hero__media.frame > a.ly-float > span.ly-float__title \"$661.73 a day\"",
+    "msg": "inside div.hero__media.frame, a box sits on the mock's own text and hides it mid-line (\"weeks\") (and 1 more like it: \"Day rate 8 hours $661.73\")",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.wrap > div.trades > div.mo-mq > button.loop-pause.mo-mq__pause",
+    "msg": "lies over the text \"Illustrators\" (ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(6)) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.at-corner > div.ui.sf > div.sf__bar > span.sf__chip \"USD\"",
+    "msg": "cut 14px at the right by the overflow of section.hero.hero--split > div.wrap > div.hero-text.grid > div.hero__media.frame: a fragment run out through its panel's edge (and 4 more like it: \"$89,333\", \"1,080\", \"24.0 h\", \"The floor, not the price\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.mo-mq > div.mo-mq__rail > ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(1) \"Designers\"",
+    "msg": "cut 33px at the left by the overflow of div.wrap > div.trades > div.mo-mq > div.mo-mq__rail (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "div.wrap > div.hero-text.grid > div.hero__media.frame > a.ly-float \"Day rate 8 hours $661.73 a day\"",
+    "msg": "\"Day rate 8 hours $661.73 a day\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#questions / footer#contact",
+    "msg": "300px between these sections, +60% against the median 188px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Tools\"",
+    "msg": "\"Tools\" goes to /tools, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1) \"Freelance rateHourly and day rate\"",
+    "msg": "\"Freelance rateHourly and day rate\" goes to /freelance-rate-calculator, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2) \"Rate converterHour, day, month, year\"",
+    "msg": "\"Rate converterHour, day, month, year\" goes to /rate-converter, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(3) \"RetainersA monthly fee from hours\"",
+    "msg": "\"RetainersA monthly fee from hours\" goes to /retainer-calculator, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1) \"Project quotesHours, contingency and ter\"",
+    "msg": "\"Project quotesHours, contingency and ter\" goes to /quote-calculator, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2) \"InvoicesPrint or save as PDF\"",
+    "msg": "\"InvoicesPrint or save as PDF\" goes to /invoice-generator, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(3) \"Margin and markupProfit on what you rese\"",
+    "msg": "\"Margin and markupProfit on what you rese\" goes to /margin-calculator, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Guides\"",
+    "msg": "\"Guides\" goes to /guides, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"Steadyfee\"",
+    "msg": "\"Steadyfee\" opens a section headed \"Pricing and invoice tools for freelancers\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Find your hourly rate\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#questions \"Questions\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 153); 67 words a screen across the page (403 words in 6 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"find your hourly rate\"",
+    "msg": "\"find your hourly rate\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.mo-mq > div.mo-mq__rail > ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(1) \"Designers\"",
+    "msg": "1 text block starts on a left line at x 72, -8px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.sf > div.sf__form > div.sf__big > span \"Margin\"",
+    "msg": "cut 13px at the bottom by the overflow of div.group > div.grid > a.card.card--row:nth-of-type(2) > div.panel: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.closing__links > div.footer__legal > span:nth-of-type(1) > a:nth-of-type(2) \"Terms\"",
+    "msg": "left edge at 197.5px, 3.5px off a common edge of its section at 201px (8 elements, like a)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#invoices",
+    "msg": "119px between these sections, -48% against the median 227px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui.sf > div.sf__form.sf__rows > div.sf__row:nth-of-type(2) > span:nth-of-type(1) \"Design, 24 h\"",
+    "msg": "2 lines of div.panel fade out under its edge (\"Design, 24 h\", \"$1,920\"): drawn at a fraction of #686868 on #ffffff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui.sf > div.sf__form.sf__rows > div.sf__row.sf__row--total > span:nth-of-type(1) \"Daily\"",
+    "msg": "2 lines of div.panel fade out under its edge (\"Daily\", \"$500.00\"): drawn at a fraction of #232323 on #ffffff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 101,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "section-gaps",
+   "where": "section#guides / section#questions",
+   "msg": "469px between these sections, +107% against the median 227px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#guides / section#questions"
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "row-lines",
+   "where": "div.wrap > div.trades > div.mo-mq > div.mo-mq__rail \"DesignersDevelopersCopywritersTranslator\"",
+   "msg": "a clipped carousel: 1 item cut at rest (SR-7)",
+   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.wrap > div.trades > div.mo-mq > div.mo-mq__rail \"DesignersDevelopersCopywritersTranslator\""
+   ],
+   "reason": "The dealt marquee-row moment (assets/moments/marquee-row) scrolls a row of professions inside its own clipped rail by design, with a pause button; reduced motion and phones show the words wrapped. The cut word is the moment's loop, not a broken carousel."
+  },
+  {
+   "check": "bleed-one-side",
+   "where": "#guides ul.mo-mq__track \"DesignersDevelopersCopywritersTr\"",
+   "msg": "runs from x 80 out to the right viewport edge; the left side stays at 80",
+   "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "bleed-one-side"
+   ],
+   "wheres": [
+    "#guides ul.mo-mq__track \"DesignersDevelopersCopywritersTr\""
+   ],
+   "reason": "The marquee-row moment's track is wider than the wrap on purpose and is clipped by the moment's rail (overflow hidden) on the wrap's lines; nothing shows past the right line and the page does not scroll sideways (overflow-x passes)."
+  },
+  {
+   "check": "bleed-one-side",
+   "where": "#guides ul.mo-mq__track.mo-mq__clone \"DesignersDevelopersCopywritersTr\"",
+   "msg": "runs from x 2860.5 out to the right viewport edge; the left side stays at 80",
+   "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "bleed-one-side"
+   ],
+   "wheres": [
+    "#guides ul.mo-mq__track.mo-mq__clone \"DesignersDevelopersCopywritersTr\""
+   ],
+   "reason": "The marquee-row moment's cloned track for the seamless loop, clipped by the same rail on the wrap's lines; it is never visible past the right line and the page does not scroll sideways."
+  }
+ ],
+ "warnCount": 24,
+ "at": "2026-12-15T07:29:47.676Z",
+ "openTold": true
+}

@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steadyfee: pricing and invoice tools for freelancers</title>
+<meta name="description" content="Work out a freelance hourly and day rate that covers tax, costs and time off, then quote the project and print the invoice. Six free tools, no account.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Steadyfee: pricing and invoice tools for freelancers">
+<meta property="og:description" content="Six free tools for freelancers: hourly rate, quotes, invoices, margins, retainers and a rate converter.">
+<meta property="og:url" content="https://steadyfee.pages.dev/">
+<meta property="og:image" content="https://steadyfee.pages.dev/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://steadyfee.pages.dev/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<!-- adsense:start · written by scripts/sync-adsense.mjs from NEXT_PUBLIC_ADSENSE_CLIENT: change that, not this block -->
+<!-- adsense:end -->
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+/* Schibsted Grotesk and JetBrains Mono (SIL Open Font License), self-hosted: no request to Google Fonts */
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/schibsted-grotesk-latin.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/assets/fonts/jetbrains-mono-latin.woff2) format("woff2"); }
+:root {
+  --p-bg: #ffffff; --p-surface: #f3f3f3; --p-ink: #232323; --p-muted: #686868;
+  --p-accent: #a1ffcb; --p-accent-ink: #232323; --p-action: #232323; --p-action-ink: #ffffff;
+  --p-inv-bg: #232323; --p-inv-surface: #303030; --p-inv-ink: #ffffff; --p-inv-muted: #a4a4a4;
+  --p-inv-accent: #a1ffcb; --p-inv-accent-ink: #232323; --p-inv-action: #a1ffcb; --p-inv-action-ink: #232323;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/marquee-row/moment.js">
+<!-- page CSS: only what sits inside a visual (the product's own windows, drawn with the kit's .ui tokens) -->
+<style>
+  .nav__logo .mark, .footer .nav__logo .mark { flex: none; }
+
+  /* a Steadyfee window: the product's own UI as live HTML */
+  .sf { width: 100%; background: var(--u-bg); color: var(--u-ink); font: 400 14px/1.45 var(--font-text); border: 1px solid var(--u-border); border-radius: var(--u-r); overflow: hidden; }
+  .sf__bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--u-line); }
+  .sf__title { font-weight: 500; font-size: 15px; }
+  .sf__chip { margin-left: auto; font-size: 12px; color: var(--u-muted); border: 1px solid var(--u-border); border-radius: 999px; padding: 2px 10px; }
+  .sf__chip--paid { background: #a1ffcb; color: #232323; border-color: transparent; }
+  .sf__chip--sent { background: var(--u-fill-2); color: var(--u-ink); border-color: transparent; }
+  .sf__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sf__form { padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .sf__field { display: grid; gap: 4px; }
+  .sf__field > span { font-size: 12px; color: var(--u-muted); }
+  .sf__input { display: flex; align-items: center; height: 34px; border: 1px solid var(--u-border); border-radius: 8px; padding: 0 10px; font-variant-numeric: tabular-nums; }
+  .sf__input i { font-style: normal; margin-left: auto; color: var(--u-muted); }
+  .sf__out { padding: 16px; display: grid; gap: 12px; align-content: start; border-left: 1px solid var(--u-line); background: var(--u-fill); }
+  .sf__big { border-radius: 10px; background: #a1ffcb; color: #232323; padding: 12px 14px; }
+  .sf__big span { display: block; font-size: 12px; }
+  .sf__big b { display: block; font-weight: 400; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .sf__rows { display: grid; }
+  .sf__row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--u-line); font-variant-numeric: tabular-nums; }
+  .sf__row:last-child { border-bottom: 0; }
+  .sf__row span:first-child { color: var(--u-muted); }
+  .sf__row--total { font-weight: 500; border-top: 1px solid var(--u-ink); border-bottom: 0; margin-top: 4px; }
+  .sf__row--total span:first-child { color: var(--u-ink); }
+  .sf__note { font-size: 12px; color: var(--u-muted); }
+  .hero .sf { width: 620px; }
+  @media (max-width: 639px) {
+    .hero .sf { width: 100%; }
+    .hero .sf__body { grid-template-columns: minmax(0, 1fr); }
+    .hero .sf__form { display: none; }
+    .hero .sf__out { border-left: 0; }
+  }
+
+  /* the invoice app: the list beside the open invoice (app-frame recipe) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  .inv-list { list-style: none; margin: 0; padding: 0; }
+  .inv-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 16px; border-bottom: 1px solid var(--u-line); font-size: 14px; }
+  .inv-list li.is-open { background: var(--u-fill-2); }
+  .inv-list .no { font-variant-numeric: tabular-nums; color: var(--u-muted); font-size: 12px; }
+  .inv-list .amt { font-variant-numeric: tabular-nums; text-align: right; }
+  .inv-list .sf__chip { margin: 0; justify-self: end; }
+  .inv { padding: 28px 32px; font-size: 14px; line-height: 1.5; }
+  .inv__head { display: flex; justify-content: space-between; gap: 24px; }
+  .inv__title { font-size: 28px; letter-spacing: -0.03em; line-height: 1; }
+  .inv__meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+  .inv__meta span { display: block; font-size: 12px; color: var(--u-muted); }
+  .inv table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .inv th { font-weight: 500; text-align: left; border-bottom: 1px solid var(--u-ink); padding: 6px 8px 6px 0; }
+  .inv td { border-bottom: 1px solid var(--u-line); padding: 8px 8px 8px 0; vertical-align: top; }
+  .inv :is(th, td):not(:first-child) { text-align: right; }
+  .inv__totals { margin: 16px 0 0 auto; width: min(260px, 100%); }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+    .inv { padding: 20px; }
+    .inv__meta { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* the four tool cards */
+  #tools .panel { --p-h: 300px; }
+  #tools .sf { width: 360px; }
+  @media (max-width: 639px) { #tools .panel { --p-h: 168px; } #tools .sf { width: 100%; } }
+
+  /* the guide page in the split frame */
+  .gd { padding: 28px 32px; font-size: 15px; line-height: 1.6; }
+  .gd__crumb { font-size: 12px; color: var(--u-muted); }
+  .gd__h { font-size: 30px; line-height: 1.1; letter-spacing: -0.03em; margin: 10px 0 16px; }
+  .gd__f { font-family: var(--font-mono); font-size: 13px; background: var(--u-fill); border-left: 3px solid #a1ffcb; padding: 10px 12px; margin: 14px 0; white-space: pre-wrap; }
+  .gd mark { background: #a1ffcb; color: #232323; padding: 0 2px; }
+  #guides .sf { width: 560px; }
+  @media (max-width: 639px) { #guides .sf { width: 100%; } .gd { padding: 20px; } .gd__h { font-size: 24px; } }
+
+  /* the professions row (marquee-row moment) */
+  .hero .hero__media > .ly-float { position: absolute; text-decoration: none; }
+  @media (max-width: 639px) { .hero .ly-float { display: none; } }
+  #guides .frame--split { --ratio: 85%; }
+  @media (max-width: 639px) { #guides .frame--split { --ratio: 150%; } }
+  .trades { margin-top: var(--s-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .trades .mo-mq__track li { font: var(--display-weight) clamp(22px, 2.2vw, 32px)/1.2 var(--font-display); letter-spacing: -0.02em; }
+</style>
+</head>
+<body>
+<!-- type: software (free web tools for freelancers: pricing, quotes, invoices)
+     deal: hero split, nav nav-centre, close close-type, footer footer-statement, rhythm space, buttons arrow,
+     mark ring, ground sky; palette white-mint-tiles (a white ground and a mint accent: the colour of money
+     and of a paid-invoice stamp, quiet enough for a finance tool); pairing schibsted
+     moments: marquee-row (the professions row, last row of #guides)
+     screens at 1440x900: hero 1, invoices 1 (app-frame), tools 2 (features-2x2, .g2), guides 1 (split-text-left
+     + the marquee row), questions 1 (faq), footer.closing 1 -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Steadyfee</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="/tools">Tools <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Price the work</p>
+              <a href="/freelance-rate-calculator">Freelance rate<span>Hourly and day rate</span></a>
+              <a href="/rate-converter">Rate converter<span>Hour, day, month, year</span></a>
+              <a href="/retainer-calculator">Retainers<span>A monthly fee from hours</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Get paid</p>
+              <a href="/quote-calculator">Project quotes<span>Hours, contingency and terms</span></a>
+              <a href="/invoice-generator">Invoices<span>Print or save as PDF</span></a>
+              <a href="/margin-calculator">Margin and markup<span>Profit on what you resell</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/invoice-generator">Invoices</a></div>
+      <div class="nav__item"><a class="nav__link" href="/guides">Guides</a></div>
+      <div class="nav__item"><a class="nav__link" href="/about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/freelance-rate-calculator">Find your hourly rate</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Pricing and invoice tools for freelancers</h1>
+        <p class="hero__lead">Find the hourly rate that covers tax, costs and time off, quote the project, then print the invoice. Six free tools, and nothing you type leaves your browser.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/freelance-rate-calculator">Find your hourly rate<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="/invoice-generator">Make an invoice</a>
+        </div>
+      </div>
+      <div class="hero__media frame frame--lit span-6 start-7">
+        <div class="stage stage--fade-br">
+          <div class="at-corner" style="--ax: 48px; --ay: 48px; --ax-sm: 16px; --ay-sm: 16px">
+            <div class="ui sf" role="img" aria-label="The Steadyfee rate calculator: 60,000 to keep, 6,000 costs, 28% tax, 7 weeks off and 60% billable give a minimum rate of 82.72 an hour">
+              <div class="sf__bar"><span class="sf__title">Freelance rate</span><span class="sf__chip">USD</span></div>
+              <div class="sf__body">
+                <div class="sf__form">
+                  <div class="sf__field"><span>Income you want to keep</span><div class="sf__input">$60,000</div></div>
+                  <div class="sf__field"><span>Business costs</span><div class="sf__input">$6,000</div></div>
+                  <div class="sf__field"><span>Tax set-aside</span><div class="sf__input">28<i>%</i></div></div>
+                  <div class="sf__field"><span>Weeks off</span><div class="sf__input">7<i>weeks</i></div></div>
+                  <div class="sf__field"><span>Hours a week</span><div class="sf__input">40<i>h</i></div></div>
+                  <div class="sf__field"><span>Billable share</span><div class="sf__input">60<i>%</i></div></div>
+                  <div class="sf__field"><span>Hours in a day rate</span><div class="sf__input">8<i>h</i></div></div>
+                </div>
+                <div class="sf__out">
+                  <div class="sf__big"><span>Minimum hourly rate</span><b>$82.72</b></div>
+                  <div class="sf__rows">
+                    <div class="sf__row"><span>Revenue needed</span><span>$89,333</span></div>
+                    <div class="sf__row"><span>Working weeks</span><span>45</span></div>
+                    <div class="sf__row"><span>Billable hours</span><span>1,080</span></div>
+                    <div class="sf__row"><span>Per week</span><span>24.0 h</span></div>
+                    <div class="sf__row"><span>Day rate</span><span>$661.73</span></div>
+                    <div class="sf__row"><span>Average a month</span><span>$7,444</span></div>
+                  </div>
+                  <p class="sf__note">The floor, not the price: charge more where the market allows.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="ly-float" href="/rate-converter">
+          <span class="ly-float__row"><span class="ly-live">Day rate</span><span>8 hours</span></span>
+          <span class="ly-float__title">$661.73 a day</span>
+        </a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="invoices" aria-labelledby="invoices-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="invoices-h" class="span-5">Invoices ready to print or send as PDF</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>Add your details once, list the work, set the tax and the due date. The next invoice takes the next number and keeps everything in this browser.</p>
+          <a class="link" href="/invoice-generator">Open the invoice generator</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="The invoice generator: a list of invoices beside the open invoice INV-016 for a January retainer, 1,530 due">
+        <div class="app__pane app__pane--list">
+          <div class="sf__bar"><span class="sf__title">Invoices</span><span class="sf__chip">This browser</span></div>
+          <ul class="inv-list">
+            <li class="is-open"><span>Retainer, January<span class="no"> · INV-016</span></span><span class="amt">$1,530.00</span><span class="no">Due 29 January</span><span class="sf__chip">Draft</span></li>
+            <li><span>Brand guidelines<span class="no"> · INV-015</span></span><span class="amt">$1,180.00</span><span class="no">Due 22 January</span><span class="sf__chip sf__chip--sent">Sent</span></li>
+            <li><span>Website redesign, balance<span class="no"> · INV-014</span></span><span class="amt">$2,739.00</span><span class="no">Due 9 January</span><span class="sf__chip sf__chip--paid">Paid</span></li>
+            <li><span>Website redesign, deposit<span class="no"> · INV-013</span></span><span class="amt">$2,739.00</span><span class="no">Due 12 December</span><span class="sf__chip sf__chip--paid">Paid</span></li>
+            <li><span>Retainer, December<span class="no"> · INV-012</span></span><span class="amt">$1,530.00</span><span class="no">Due 1 December</span><span class="sf__chip sf__chip--paid">Paid</span></li>
+            <li><span>Packaging labels<span class="no"> · INV-011</span></span><span class="amt">$860.00</span><span class="no">Due 24 November</span><span class="sf__chip sf__chip--paid">Paid</span></li>
+            <li><span>Retainer, November<span class="no"> · INV-010</span></span><span class="amt">$1,530.00</span><span class="no">Due 1 November</span><span class="sf__chip sf__chip--paid">Paid</span></li>
+            <li><span>Pitch deck<span class="no"> · INV-009</span></span><span class="amt">$640.00</span><span class="no">Due 20 October</span><span class="sf__chip sf__chip--paid">Paid</span></li>
+            <li><span>Icon set<span class="no"> · INV-008</span></span><span class="amt">$1,200.00</span><span class="no">Due 2 October</span><span class="sf__chip sf__chip--paid">Paid</span></li>
+          </ul>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="inv">
+            <div class="inv__head">
+              <div><p class="inv__title">Invoice</p><p class="no muted">INV-016</p></div>
+              <div style="text-align: right"><b style="font-weight:500">Your studio name</b><br><span class="muted">Payment by bank transfer</span></div>
+            </div>
+            <div class="inv__meta">
+              <div><span>Bill to</span>Your client</div>
+              <div><span>Date</span>15 January</div>
+              <div><span>Due</span>29 January</div>
+            </div>
+            <table>
+              <thead><tr><th>Description</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Design support, January: 20 hours</td><td>20</td><td>$85.00</td><td>$1,700.00</td></tr>
+                <tr><td>Retainer discount 10%</td><td>1</td><td>−$170.00</td><td>−$170.00</td></tr>
+                <tr><td>Extra hours</td><td>0</td><td>$85.00</td><td>$0.00</td></tr>
+              </tbody>
+            </table>
+            <div class="inv__totals sf__rows">
+              <div class="sf__row"><span>Subtotal</span><span>$1,530.00</span></div>
+              <div class="sf__row"><span>Tax (0%)</span><span>$0.00</span></div>
+              <div class="sf__row sf__row--total"><span>Total due</span><span>$1,530.00</span></div>
+            </div>
+            <p class="sf__note" style="margin-top:24px">Please quote INV-016 with your payment. Payment due within 14 days.</p>
+            <p class="sf__note">Bank: your account name and number go here once, and every invoice keeps them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="tools" aria-labelledby="tools-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="tools-h">Six tools for pricing work. <span class="muted">Each one shows its formula.</span></h2>
+        </div>
+        <div class="grid">
+          <a class="card card--row card--open span-6" href="/quote-calculator">
+            <h3>Quote tool for project pricing</h3>
+            <p>Tasks with hours and rate, fixed costs and a contingency for unknowns, printed with your terms.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise" style="--ax: max(24px, 50% - 180px); --ay: 40px; --ay-sm: 24px">
+                <div class="ui sf" role="img" aria-label="A quote with three tasks and a licence, a 10% contingency and a total of 5,478">
+                  <div class="sf__bar"><span class="sf__title">Quote Q-001</span><span class="sf__chip">Valid 30 days</span></div>
+                  <div class="sf__form sf__rows">
+                    <div class="sf__row"><span>Discovery, 6 h</span><span>$480</span></div>
+                    <div class="sf__row"><span>Design, 24 h</span><span>$1,920</span></div>
+                    <div class="sf__row"><span>Build and launch, 30 h</span><span>$2,400</span></div>
+                    <div class="sf__row"><span>Photo licence</span><span>$180</span></div>
+                    <div class="sf__row"><span>Contingency 10%</span><span>$498</span></div>
+                    <div class="sf__row sf__row--total"><span>Total</span><span>$5,478</span></div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </a>
+          <a class="card card--row card--open span-6" href="/margin-calculator">
+            <h3>Margin and markup tool</h3>
+            <p>Cost and price give both percentages, so a 40% target never turns into 28.6% by mistake.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise" style="--ax: max(24px, 50% - 180px); --ay: 40px; --ay-sm: 24px">
+                <div class="ui sf" role="img" aria-label="Cost 600 and price 1,000 give a 40% margin and a 66.7% markup">
+                  <div class="sf__bar"><span class="sf__title">Margin and markup</span></div>
+                  <div class="sf__form">
+                    <div class="sf__body" style="gap:10px"><div class="sf__field"><span>Cost</span><div class="sf__input">$600</div></div><div class="sf__field"><span>Price</span><div class="sf__input">$1,000</div></div></div>
+                    <div class="sf__big"><span>Margin</span><b>40.0%</b></div>
+                    <div class="sf__rows"><div class="sf__row"><span>Markup</span><span>66.7%</span></div><div class="sf__row"><span>Profit</span><span>$400</span></div></div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="grid">
+        <a class="card card--row card--open span-6" href="/retainer-calculator">
+          <h3>Retainer pricing tool</h3>
+          <p>Hours, rate and discount become a monthly fee, with the hourly rate you really earned last month.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise" style="--ax: max(24px, 50% - 180px); --ay: 40px; --ay-sm: 24px">
+              <div class="ui sf" role="img" aria-label="20 hours at 85 with a 10% discount make a 1,530 monthly fee">
+                <div class="sf__bar"><span class="sf__title">Retainer</span><span class="sf__chip">6 months</span></div>
+                <div class="sf__form">
+                  <div class="sf__big"><span>Monthly fee</span><b>$1,530</b></div>
+                  <div class="sf__rows">
+                    <div class="sf__row"><span>Hours a month</span><span>20</span></div>
+                    <div class="sf__row"><span>Effective hourly</span><span>$76.50</span></div>
+                    <div class="sf__row"><span>Value of the deal</span><span>$9,180</span></div>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </a>
+        <a class="card card--row card--open span-6" href="/rate-converter">
+          <h3>Rate converter tool</h3>
+          <p>An hourly, daily, monthly or yearly figure turned into all the others, with your own working weeks.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise" style="--ax: max(24px, 50% - 180px); --ay: 40px; --ay-sm: 24px">
+              <div class="ui sf" role="img" aria-label="500 a day is 62.50 an hour and 115,000 a year over 46 weeks">
+                <div class="sf__bar"><span class="sf__title">Rate converter</span><span class="sf__chip">46 weeks</span></div>
+                <div class="sf__form sf__rows">
+                  <div class="sf__row"><span>Hourly</span><span>$62.50</span></div>
+                  <div class="sf__row sf__row--total"><span>Daily</span><span>$500.00</span></div>
+                  <div class="sf__row"><span>Weekly</span><span>$2,500.00</span></div>
+                  <div class="sf__row"><span>Monthly</span><span>$9,583.33</span></div>
+                  <div class="sf__row"><span>Yearly</span><span>$115,000.00</span></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guides" style="--hm: 2" aria-labelledby="guides-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="guides-h">Guides to pricing and invoicing</h2>
+          <p class="t-lead">Seven guides on setting a rate, quoting, invoicing and late payment. Every example can be checked in the matching tool.</p>
+          <p>The late-payment guide links the EU directive, the UK rules and New York's Freelance Isn't Free Act at their official sources.</p>
+          <a class="link" href="/guides">Read the guides</a>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7">
+          <div class="stage stage--fade-br"><div class="at-corner" style="--ax: 48px; --ay: 48px">
+            <div class="ui sf" role="img" aria-label="The guide How to set your freelance hourly rate, open at its formula">
+              <div class="gd">
+                <p class="gd__crumb">Guides / Setting your rate</p>
+                <p class="gd__h">How to set your freelance hourly rate</p>
+                <p>Start from what you need to earn, add costs and tax, and divide by the hours you can <mark>actually bill</mark>.</p>
+                <p class="gd__f">Revenue needed = income ÷ (1 − tax) + costs
+Hourly rate = revenue needed ÷ billable hours</p>
+                <p>The salary shortcut would have given 28.85 an hour, about a third of what this freelancer needs.</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+      <div class="trades">
+        <p class="t-label">Made for people who send their own invoices</p>
+        <div data-moment="marquee-row" data-moment-opts='{"speed": 32}'>
+          <ul class="mo-mq__track"><li>Designers</li><li>Developers</li><li>Copywriters</li><li>Translators</li><li>Photographers</li><li>Illustrators</li><li>Video editors</li><li>Consultants</li><li>Bookkeepers</li><li>Tutors</li><li>Voice actors</li><li>UX researchers</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="questions-h">Questions</h2>
+          <p class="muted">Something else? Write to us and name the tool you used.</p>
+          <a class="link" href="/contact">Contact Steadyfee</a>
+          <div class="ui sf" role="img" aria-label="The invoice generator's storage line: saved in this browser, with Clear all" style="margin-top: var(--s-5); max-width: 420px">
+            <div class="sf__bar"><span class="sf__title">Saved data</span><span class="sf__chip sf__chip--paid">This browser</span></div>
+            <div class="sf__form sf__rows">
+              <div class="sf__row"><span>Rate inputs</span><span>Saved</span></div>
+              <div class="sf__row"><span>Invoice INV-016</span><span>Saved</span></div>
+              <div class="sf__row"><span>Sent to Steadyfee</span><span>Nothing</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Are the tools free?</h3><p>Yes. Every tool and guide is free, with no account and no trial. The site may show ads in marked spaces, never inside a tool.</p></div>
+          <div class="faq__item"><h3>Where do the tools keep my data?</h3><p>In your browser's local storage, on this device. Nothing you type is sent to us, and Clear all deletes it.</p></div>
+          <div class="faq__item"><h3>Can I add VAT or sales tax to an invoice?</h3><p>Yes. Name the tax and set its rate; leave it at 0 if you are not registered for one.</p></div>
+          <div class="faq__item"><h3>How do I save an invoice as a PDF?</h3><p>Press Print or save as PDF and choose Save as PDF as the printer. Only the invoice prints.</p></div>
+          <div class="faq__item"><h3>Is the rate tool tax advice?</h3><p>No. The tax share is a planning figure you choose. Check your own rate with your tax office or an adviser.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">The rate tool for freelancers takes two minutes</h2>
+        <p>Free and without an account. Your numbers stay in your browser.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="/freelance-rate-calculator">Find your hourly rate<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Steadyfee</a>
+          <p class="footer__lede">Free pricing and invoice tools for freelancers.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Price</h3><ul><li><a href="/freelance-rate-calculator">Hourly rate</a></li><li><a href="/rate-converter">Rate converter</a></li><li><a href="/retainer-calculator">Retainers</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Get paid</h3><ul><li><a href="/quote-calculator">Quotes</a></li><li><a href="/invoice-generator">Invoices</a></li><li><a href="/margin-calculator">Margin</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Guides</h3><ul><li><a href="/guides/how-to-set-your-freelance-hourly-rate">Setting your rate</a></li><li><a href="/guides/payment-terms-for-freelancers">Payment terms</a></li><li><a href="/guides">All guides</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Steadyfee</h3><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/cookie-policy">Cookies</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Steadyfee · <a href="/privacy-policy">Privacy</a> · <a href="/terms">Terms</a></span>
+        <div class="socials"></div>
+        <span>Estimates only, not tax or legal advice.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="/freelance-rate-calculator">Find your hourly rate</a>
+</nav>
+
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>
