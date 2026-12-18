@@ -49,3 +49,4 @@ next-env.d.ts
 /.taste-skill/gate/
 /.taste-skill/shots/
 /shots/
+/public/.taste-skill/
